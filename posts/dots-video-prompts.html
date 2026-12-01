@@ -200,6 +200,9 @@
   tr:last-child td { border-bottom: none; }
   td.num, th.num { text-align: right; white-space: nowrap; font-family: var(--mono); }
   td.repo { white-space: nowrap; font-weight: 600; }
+  .example-fig { margin: 18px 0; }
+  .example-fig img, .example-fig video { max-width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+  .example-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; font-family: var(--mono); letter-spacing: .04em; }
 </style>
 </head>
 <body>
@@ -218,7 +221,7 @@
     </div>
 
     <h2>这篇帖子是什么</h2>
-    <p class="lede">给 OpenAI Dots 下达生视频指令时可以直接复制的提示词精选：共 5 条，中英双语。前三条来自公开渠道的真实文本——GPT Dot 用例库的视频起始提示词、独立实测博客 novitckii 的环境自检提示词、Creative Tim Agent Studio 的示例指令；后两条按本板块收录的真实用户帖整理。每条配示例并链回出处。</p>
+    <p class="lede">给 OpenAI Dots 下达生视频指令时可以直接复制的提示词精选：共 5 条，中英双语。前三条来自公开渠道的真实文本——GPT Dot 用例库的视频起始提示词、独立实测博客 novitckii 的环境自检提示词、Creative Tim Agent Studio 的示例指令；后两条按本板块收录的真实用户帖整理。每条配示例并链回出处；本站已将能抓到的原帖示例媒体下载存档嵌入（图注标明出处）；提示词 3 的原帖媒体未能抓取，附一段本站按该提示词生成的示例视频（场景为本站代填）。</p>
     <p class="note">先讲清 Dots 生视频的现实：Dots 没有内置视频模型（Sora 已停用）。视频有两条路线——① 经插件 / MCP 调用外部服务（invideo、HeyGen 等）；② dot 在自己的云电脑上用工具链干活（Blender、Remotion、FFmpeg 等）。所以给 Dots 的视频提示词，第一课不是写画面，而是先确认它手边有什么工具。</p>
 
     <h2>提示词 1 · 社区起始模板：先脚本、后分镜（真实公开提示词）</h2>
@@ -234,6 +237,7 @@
     <h2>提示词 3 · 图生视频 + 多平台草稿（真实公开示例）</h2>
     <p class="note">Generate a 6 second vertical video of &lt;scene&gt;, wait until it is ready, then create a TikTok draft and an Instagram Reels post with a caption and 3 hashtags.</p>
     <p>中文版：生成一条 6 秒竖屏视频，画面是【场景】；等它生成完毕，再分别给 TikTok 和 Instagram Reels 建好帖子草稿，配好文案和 3 个话题标签。</p>
+    <figure class="example-fig"><video controls preload="metadata" src="../assets/examples/dots-video-3.mp4"></video><figcaption>原帖媒体未能抓取，此为本站按提示词生成的示例视频</figcaption></figure>
     <p><strong>示例</strong>：出自 Creative Tim 的 Agent Studio 里 OpenAI Dots 示例库。「生成完先建草稿、不直接发布」与提示词 1 的收尾纪律一致：发布权留给人。</p>
 
     <h2>提示词 4 · 存量素材剪辑：接管时间线（按真实用户帖整理）</h2>
@@ -241,6 +245,7 @@
     <p>英文版：Connect to invideo and put my footage [link/file] on the timeline: cut the pauses and mistakes, keep [must-keep segments], add captions and a title card. Export a first cut for my review — do not publish.</p>
     <p><strong>示例</strong>：YouTube 创作者 Richard Galapate 的实测——他的 Dot 经 invideo MCP 真的在时间线上完成了整条视频的剪辑（见本板块对应帖，另有 TikTok 版）。</p>
 
+    <figure class="example-fig"><img src="../assets/examples/dots-orig-vid4.jpg" alt="原帖视频封面：Richard Galapate 的 Dots 剪辑实测（YouTube）" loading="lazy"><figcaption>示例图：原帖视频封面（作者 Richard Galapate，平台 YouTube），本站存档展示；原视频见原帖</figcaption></figure>
     <h2>提示词 5 · 给 Dot 造一个会动的头像（按真实用户帖整理）</h2>
     <p class="note">把你的头像动画化：做一条几秒的循环动画，动作是【动作描述】，风格与现有头像一致。做好后换上新头像，并把源文件存好。</p>
     <p>英文版：Animate your avatar: a short looping animation of [action], in the same style as your current avatar. When it's done, set it as your new avatar and save the source file.</p>
