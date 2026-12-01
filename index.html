@@ -3,9 +3,860 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenAI Dots 调研</title>
+<title>Dots 观测站 · GitHub 上的 OpenAI Dots 开源生态追踪</title>
+<meta name="description" content="持续追踪 GitHub 上的 OpenAI Dots 生态：官方开源为零，社区对接桥接、技能聚合与开源平替三大类共 32 个入选项目，逐个成帖。">
+<style>
+  :root {
+    --bg: #05070f; --panel: rgba(10, 16, 32, .82); --panel-solid: #0a1020;
+    --fg: #d9e6f2; --muted: #8fa6bd; --line: #1d2c47;
+    --cyan: #22d3ee; --cyan-dim: #0e7490; --magenta: #f471b5; --violet: #a855f7;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: var(--cyan-dim) var(--bg); }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -8%, rgba(34,211,238,.15), transparent 70%),
+      radial-gradient(ellipse 55% 35% at 88% 108%, rgba(244,113,182,.09), transparent 70%),
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(1px 1px at 68% 12%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 34%, rgba(165,243,252,.8), transparent 60%),
+      radial-gradient(1px 1px at 33% 8%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 47% 28%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 5% 55%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 93% 66%, rgba(255,255,255,.5), transparent 60%),
+      linear-gradient(rgba(56,130,246,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,130,246,.055) 1px, transparent 1px);
+    background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, 38px 38px, 38px 38px;
+    background-attachment: fixed;
+    color: var(--fg); margin: 0; line-height: 1.75; font-size: 16px;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+  .hero { text-align: center; padding: 64px 16px 40px; position: relative; }
+  .hero .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .34em; color: var(--cyan);
+    text-transform: uppercase; margin: 0 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8vw, 58px); line-height: 1.15; margin: 0 0 16px; color: #f4faff;
+    letter-spacing: .04em; font-weight: 800;
+    text-shadow: 0 0 14px rgba(34,211,238,.55), 0 0 46px rgba(34,211,238,.3), 2px 2px 0 rgba(244,113,182,.35);
+  }
+  .hero .tagline { font-size: 17px; color: #b9cfe2; margin: 0 auto 26px; max-width: 640px; }
+  .hero .statusbar {
+    display: inline-flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 22px;
+    background: var(--panel); box-shadow: 0 0 16px rgba(34,211,238,.12), inset 0 0 12px rgba(34,211,238,.04);
+  }
+  .statusbar .dot { color: #34d399; text-shadow: 0 0 8px rgba(52,211,153,.9); }
+  .statusbar b { color: var(--cyan); font-weight: 600; }
+  .hero .rule {
+    height: 1px; margin: 42px auto 0; max-width: 720px; border: none;
+    background: linear-gradient(90deg, transparent, var(--cyan-dim) 30%, var(--magenta) 70%, transparent);
+    box-shadow: 0 0 12px rgba(34,211,238,.4);
+  }
+  .list-head { display: flex; align-items: baseline; gap: 14px; margin: 44px 0 20px; }
+  .list-head h2 { font-size: 21px; margin: 0; color: #eaf6ff; letter-spacing: .05em; }
+  .list-head .en { font-family: var(--mono); font-size: 12px; letter-spacing: .28em; color: var(--cyan-dim); text-transform: uppercase; }
+  .group-head { display: flex; align-items: baseline; gap: 12px; margin: 38px 0 16px; }
+  .group-head h3 { font-size: 18px; margin: 0; color: #eaf6ff; letter-spacing: .04em; }
+  .group-head .en { font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em; color: var(--cyan-dim); text-transform: uppercase; }
+  .group-head .count { font-family: var(--mono); font-size: 12px; color: var(--magenta); }
+  .post-list { display: flex; flex-direction: column; gap: 16px; }
+  .post-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cyan);
+    border-radius: 8px; padding: 22px 24px 18px; position: relative;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .post-card:hover {
+    border-color: var(--cyan-dim); border-left-color: var(--magenta);
+    box-shadow: 0 0 24px rgba(34,211,238,.22), 0 0 48px rgba(244,113,182,.08);
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .post-card.overview { border-left-color: var(--magenta); background: rgba(24, 14, 36, .85); }
+  .post-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;
+  }
+  .post-card .meta .issue { color: var(--magenta); }
+  .post-card .meta .stars { color: var(--cyan); }
+  .post-card h3 { font-size: 21px; line-height: 1.4; margin: 0 0 10px; color: #f2f8ff; }
+  .post-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #f2f8ff; font-family: var(--mono); letter-spacing: -.01em; }
+  .post-card:hover h3, .post-card:hover h4 { color: #a5f3fc; }
+  .post-card .excerpt { margin: 0 0 14px; color: #b9cfe2; font-size: 15px; }
+  .post-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .05em; color: var(--cyan);
+    border: 1px solid var(--cyan-dim); border-radius: 999px; padding: 2px 11px;
+    background: rgba(34,211,238,.06);
+  }
+  .readmore { font-family: var(--mono); font-size: 13.5px; letter-spacing: .06em; color: var(--magenta); white-space: nowrap; }
+  footer {
+    margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13.5px; text-align: center;
+  }
+  footer .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; }
+  a { color: var(--cyan); }
+  /* ===== 帖子页 ===== */
+  .backlink {
+    display: inline-block; margin: 28px 0 8px; font-family: var(--mono); font-size: 13.5px;
+    letter-spacing: .06em; color: var(--cyan); text-decoration: none;
+    border: 1px solid var(--cyan-dim); border-radius: 999px; padding: 5px 16px;
+    background: rgba(34,211,238,.06); box-shadow: 0 0 12px rgba(34,211,238,.15);
+  }
+  .backlink:hover { color: #a5f3fc; box-shadow: 0 0 18px rgba(34,211,238,.35); text-decoration: none; }
+  article.post { padding-bottom: 8px; }
+  article.post .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .3em; color: var(--cyan);
+    text-transform: uppercase; margin: 18px 0 12px;
+  }
+  article.post h1 {
+    font-size: clamp(27px, 5.4vw, 38px); line-height: 1.3; margin: 0 0 12px; color: #f4faff;
+    text-shadow: 0 0 12px rgba(34,211,238,.35);
+  }
+  article.post h1.repo { font-family: var(--mono); letter-spacing: -.01em; word-break: break-all; }
+  article.post .meta { color: var(--muted); font-size: 14px; margin-bottom: 22px; font-family: var(--mono); letter-spacing: .04em; }
+  article.post h2 {
+    font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; color: #eaf6ff;
+    border-bottom: 1px solid var(--line); letter-spacing: .03em;
+  }
+  article.post p { margin: 10px 0; color: #cfdfef; }
+  article.post .lede { font-size: 17px; color: #dcebf8; }
+  article.post ul { padding-left: 22px; color: #cfdfef; }
+  article.post li { margin: 5px 0; }
+  .statbar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 20px 0 6px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px;
+    box-shadow: inset 0 0 12px rgba(34,211,238,.04);
+  }
+  .stat .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-family: var(--mono); font-size: 21px; color: var(--cyan); margin-top: 2px; text-shadow: 0 0 10px rgba(34,211,238,.35); }
+  .ghlink {
+    display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 14px; letter-spacing: .05em;
+    color: #0b1220; background: linear-gradient(90deg, var(--cyan), #67e8f9); text-decoration: none;
+    border-radius: 8px; padding: 10px 22px; font-weight: 700;
+    box-shadow: 0 0 18px rgba(34,211,238,.35);
+  }
+  .ghlink:hover { text-decoration: none; box-shadow: 0 0 26px rgba(34,211,238,.55); }
+  .warn {
+    background: rgba(66, 32, 6, .35); border: 1px solid #92600e; border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: #fde9c8;
+  }
+  .note {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: #b9cfe2;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.55; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(34,211,238,.07); color: #a5f3fc; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-family: var(--mono); }
+  td.repo { white-space: nowrap; font-weight: 600; }
+</style>
 </head>
 <body>
-<p>首篇调研帖即将上线</p>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">OpenAI Dots // Open-Source Observatory</p>
+    <h1>Dots 观测站</h1>
+    <p class="tagline">持续追踪 GitHub 上的 OpenAI Dots 生态——官方没有开源任何代码，全部生态都长在民间：对接桥接、技能聚合，与数量庞大的开源平替。</p>
+    <div class="statusbar">
+      <span><span class="dot">●</span> SYSTEM ONLINE</span>
+      <span>创刊日 <b>2026-12-01</b></span>
+      <span>已发布 <b>33</b> 篇</span>
+      <span>入选项目 <b>32</b> 个</span>
+      <span>更新频率 <b>DAILY</b></span>
+    </div>
+    <hr class="rule">
+  </header>
+
+  <section>
+    <div class="list-head">
+      <h2>调研帖子</h2>
+      <span class="en">Transmission Log</span>
+    </div>
+    <div class="post-list">
+      <article>
+        <a class="post-card overview" href="posts/openai-dots-overview-2026-12-01.html">
+          <div class="meta">
+            <span class="issue">总览 · OVERVIEW</span>
+            <span>2026-12-01</span>
+            <span>入选项目 32 个</span>
+          </div>
+          <h3>OpenAI Dots 调研：Muse 三周后，OpenAI 的回答</h3>
+          <p class="excerpt">2026-09-29，OpenAI 在 DevDay 上发布常驻型个人智能体 Dots，正面回应三周前先发的 Meta Muse。但与 Muse 不同，OpenAI 没有为 Dots 开源任何仓库——本文梳理产品身份、定价与安全模型，盘点社区三大类生态，并重点甄别最容易搞混的撞名项目 dots2api / dots.ai。</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">总览</span>
+              <span class="tag">生态调研</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">竞品坐标</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <div class="group-head">
+      <h3>对接 · API 封装 · 渠道桥接</h3>
+      <span class="en">Bridges &amp; API</span>
+      <span class="count">× 6</span>
+    </div>
+    <div class="post-list">
+      <article>
+        <a class="post-card" href="posts/pluviobyte-dot2api.html">
+          <div class="meta">
+            <span class="issue">NO.001</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 216</span>
+            <span>Forks 25</span>
+          </div>
+          <h4>Pluviobyte/dot2api</h4>
+          <p class="excerpt">把你自己的 OpenAI Dot 变成 OpenAI 与 Claude 双兼容 API：请求排队后经 MCP Events 唤醒 dot 领取并回答，结果按标准 completion 返回</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">对接/桥接</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/cd233ljx-wechat-dot-bridge.html">
+          <div class="meta">
+            <span class="issue">NO.002</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 12</span>
+            <span>Forks 6</span>
+          </div>
+          <h4>cd233ljx/wechat-dot-bridge</h4>
+          <p class="excerpt">在微信里和已有的 OpenAI dot 聊天，支持文字、图片和文件</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">对接/桥接</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/uezo-dots-bridge.html">
+          <div class="meta">
+            <span class="issue">NO.003</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 8</span>
+            <span>Forks 1</span>
+          </div>
+          <h4>uezo/dots-bridge</h4>
+          <p class="excerpt">从你自己的应用里使用 OpenAI dots：桥接服务 + Python 客户端 + OpenAI 兼容 API</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">对接/桥接</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/andrelyl-wechat2dot.html">
+          <div class="meta">
+            <span class="issue">NO.004</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 4</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>AndreLYL/wechat2dot</h4>
+          <p class="excerpt">给已有的 OpenAI dot 加一个微信入口：任务、进度与媒体经私有 MCP Events 通道流转（Alpha）</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">对接/桥接</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/yelixir-dev-dots2api.html">
+          <div class="meta">
+            <span class="issue">NO.005</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 2</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>yelixir-dev/dots2api</h4>
+          <p class="excerpt">面向你自己的 OpenAI Dot 的 OpenAI 兼容聊天与图像生成网关</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">对接/桥接</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/noir-hedgehog-dots-feishu-adapter.html">
+          <div class="meta">
+            <span class="issue">NO.006</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 0</span>
+            <span>Forks 0</span>
+          </div>
+          <h4>noir-hedgehog/dots-feishu-adapter</h4>
+          <p class="excerpt">OpenAI dots 与其他 AI 智能体的飞书 / Lark 适配器：WebSocket 消息 + MCP 集成</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">对接/桥接</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <div class="group-head">
+      <h3>技能 · 工作流 · 聚合列表</h3>
+      <span class="en">Skills &amp; Lists</span>
+      <span class="count">× 8</span>
+    </div>
+    <div class="post-list">
+      <article>
+        <a class="post-card" href="posts/poetcoderjun-linkedin-apply-for-agents.html">
+          <div class="meta">
+            <span class="issue">NO.007</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 52</span>
+            <span>Forks 3</span>
+          </div>
+          <h4>PoetCoderJun/linkedin-apply-for-agents</h4>
+          <p class="excerpt">面向个人智能体（Grok Bot、OpenAI Dots、Claude、Codex 等运行环境）的 LinkedIn 自动投递技能</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/voltagent-awesome-openai-dots.html">
+          <div class="meta">
+            <span class="issue">NO.008</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 17</span>
+            <span>Forks 7</span>
+          </div>
+          <h4>VoltAgent/awesome-openai-dots</h4>
+          <p class="excerpt">社区维护的 OpenAI dots 工作流、规则、插件与指南合集</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">—</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/mergisi-awesome-dots.html">
+          <div class="meta">
+            <span class="issue">NO.009</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 9</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>mergisi/awesome-dots</h4>
+          <p class="excerpt">OpenAI Dots 资源、指南、工具与用例精选列表（自注 Unofficial）</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">—</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/0x-shashi-awesome-dots.html">
+          <div class="meta">
+            <span class="issue">NO.010</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 8</span>
+            <span>Forks 0</span>
+          </div>
+          <h4>0x-Shashi/awesome-dots</h4>
+          <p class="excerpt">OpenAI Dots 生态的架构、工具、政策与工作流合集</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">—</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/agricidaniel-dots-second-brain.html">
+          <div class="meta">
+            <span class="issue">NO.011</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 7</span>
+            <span>Forks 1</span>
+          </div>
+          <h4>AgriciDaniel/dots-second-brain</h4>
+          <p class="excerpt">为跑在 OpenAI dots 上的个人智能体准备的、带来源标注的 Obsidian 第二大脑知识库</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">—</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/baigao417-awesome-dot.html">
+          <div class="meta">
+            <span class="issue">NO.012</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 1</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>baigao417/awesome-dot</h4>
+          <p class="excerpt">带来源标注的 OpenAI dots 案例、社区项目与开发者资源目录</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">JavaScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/shelpid-dotscope.html">
+          <div class="meta">
+            <span class="issue">NO.013</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 1</span>
+            <span>Forks 0</span>
+          </div>
+          <h4>Shelpid/DOTSCOPE</h4>
+          <p class="excerpt">Solana 代币雷达，接入一个 Dot（OpenAI 的常驻智能体）做信号推送</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">JavaScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/xianyu110-chatgpt-dots-guide.html">
+          <div class="meta">
+            <span class="issue">NO.014</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 0</span>
+            <span>Forks 0</span>
+          </div>
+          <h4>xianyu110/chatgpt-dots-guide</h4>
+          <p class="excerpt">中文讲解页：一文读懂 OpenAI Dots——GPT-6 驱动的全天候 AI 分身</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">技能/聚合</span>
+              <span class="tag">HTML</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <div class="group-head">
+      <h3>开源平替 · 同类替代产品</h3>
+      <span class="en">Open Alternatives</span>
+      <span class="count">× 17</span>
+    </div>
+    <div class="post-list">
+      <article>
+        <a class="post-card" href="posts/anil-matcha-suparagent.html">
+          <div class="meta">
+            <span class="issue">NO.015</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 7233</span>
+            <span>Forks 947</span>
+          </div>
+          <h4>Anil-matcha/suparagent</h4>
+          <p class="excerpt">开源自托管 AI 同事：有名字、有指令与记忆、有独立隔离电脑、动手前要你批准</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/modelflare-ai-anymodelbot.html">
+          <div class="meta">
+            <span class="issue">NO.016</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 5318</span>
+            <span>Forks 134</span>
+          </div>
+          <h4>modelflare-ai/AnyModelBot</h4>
+          <p class="excerpt">开源、本地优先的个人机器人：自备任意模型（GPT、Claude、Gemini、Grok、DeepSeek 等 70+），在 App、微信或飞书里找它，后台工作、用你的电脑</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/agentlas-ai-agentlas-os.html">
+          <div class="meta">
+            <span class="issue">NO.017</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 1408</span>
+            <span>Forks 107</span>
+          </div>
+          <h4>agentlas-ai/Agentlas-OS</h4>
+          <p class="excerpt">开源 AI Agent 操作系统，自述受 OpenAI Dots、Meta Muse、OpenClaw、Hermes 与 Mem0 启发，主打三级自动「猎头」、收据与验证回路、作用域记忆</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/alexsergivan-kwant.html">
+          <div class="meta">
+            <span class="issue">NO.018</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 699</span>
+            <span>Forks 76</span>
+          </div>
+          <h4>alexsergivan/kwant</h4>
+          <p class="excerpt">一个自托管二进制里的 AI 机器人团队：空间、账号衔接、交接、审批与例行任务；明示为 OpenAI dots 的开源自托管替代</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Rust</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/souravberaakaspeed-xiryn.html">
+          <div class="meta">
+            <span class="issue">NO.019</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 445</span>
+            <span>Forks 74</span>
+          </div>
+          <h4>SouravBeraAkaSpeed/xiryn</h4>
+          <p class="excerpt">开源个人智能体：「把 Muse、Grok Bot 和 Dots 能做的都搬到你自己的电脑上」，每个 agent 一个 Docker 里的 Linux 桌面，Telegram 控制</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/5dive-ai-5dive.html">
+          <div class="meta">
+            <span class="issue">NO.020</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 138</span>
+            <span>Forks 15</span>
+          </div>
+          <h4>5dive-ai/5dive</h4>
+          <p class="excerpt">在自己服务器上跑一支 AI 团队（Claude Code、Codex 等），手机端管理、共享任务、常驻 agent</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Shell</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/oss-invisible-dots.html">
+          <div class="meta">
+            <span class="issue">NO.021</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 65</span>
+            <span>Forks 9</span>
+          </div>
+          <h4>oss-invisible/dots</h4>
+          <p class="excerpt">「invisible dots」：开源自托管的 OpenAI Dots、Grok Bot 替代，主打不被反机器人系统检测（隐身浏览器）</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/mandarwagh9-botroster.html">
+          <div class="meta">
+            <span class="issue">NO.022</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 51</span>
+            <span>Forks 13</span>
+          </div>
+          <h4>mandarwagh9/botroster</h4>
+          <p class="excerpt">开源替代 Grok Bot、Meta Muse 与 OpenAI dots 的自托管 agent 名册（Tauri + MCP）</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Rust</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/shashankss1205-opendots.html">
+          <div class="meta">
+            <span class="issue">NO.023</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 39</span>
+            <span>Forks 8</span>
+          </div>
+          <h4>Shashankss1205/OpenDots</h4>
+          <p class="excerpt">受 OpenAI Dots 启发的开源 agent 运行时：持久化智能体追逐目标、响应事件、7×24 推进工作</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/diggerhq-opendots.html">
+          <div class="meta">
+            <span class="issue">NO.024</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 31</span>
+            <span>Forks 5</span>
+          </div>
+          <h4>diggerhq/opendots</h4>
+          <p class="excerpt">「一个属于你自己的常驻个人智能体，模型任选」：模型无关的 Dots 替代，构建于 OpenComputer Serverless Agents 之上</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/prisacariurobert-sidemates.html">
+          <div class="meta">
+            <span class="issue">NO.025</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 15</span>
+            <span>Forks 5</span>
+          </div>
+          <h4>PrisacariuRobert/sidemates</h4>
+          <p class="excerpt">在你自己的 Mac 应用里工作的 AI 队友团队，动手前先问你；明示为 OpenAI dots、Grok Bot 与 Siri AI 的开源替代</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/xamirhamza77-poka-bot.html">
+          <div class="meta">
+            <span class="issue">NO.026</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 8</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>xAmirHamza77/Poka-Bot</h4>
+          <p class="excerpt">开源自托管 AI 智能体工作区，明示对标 OpenAI Dots、Meta Muse、Grok Bot、Instinct、Manus Cue 等</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">Python</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/dim-pan-hammock.html">
+          <div class="meta">
+            <span class="issue">NO.027</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 4</span>
+            <span>Forks 0</span>
+          </div>
+          <h4>dim-pan/hammock</h4>
+          <p class="excerpt">「常驻 AI 智能体干真活的指挥中心」，开源的 OpenAI dots 与 Grok Bot 替代，跑在你自己的机器上</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">—</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/clawdsagent-clawds.html">
+          <div class="meta">
+            <span class="issue">NO.028</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 3</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>ClawdsAgent/Clawds</h4>
+          <p class="excerpt">开源本地 AI 蜂群与多智能体工作区，明示为 OpenAI Dots 与 xAI Grok Bot 的开放替代</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">JavaScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/ahpah-dev-dots-desktop.html">
+          <div class="meta">
+            <span class="issue">NO.029</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 2</span>
+            <span>Forks 1</span>
+          </div>
+          <h4>ahpah-dev/dots-desktop</h4>
+          <p class="excerpt">Dots Desktop：带工作区与记忆的持久化自治智能体独立桌面应用，支持 OpenAI Codex</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/sbmmahato-emplo.html">
+          <div class="meta">
+            <span class="issue">NO.030</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 2</span>
+            <span>Forks 1</span>
+          </div>
+          <h4>sbmmahato/emplo</h4>
+          <p class="excerpt">OpenAI Dots 与 Grok Bot 的开源替代：部署 24/7 自治「AI 员工」与智能体工作流</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="post-card" href="posts/cokepoppy-coke-dots.html">
+          <div class="meta">
+            <span class="issue">NO.031</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 1</span>
+            <span>Forks 2</span>
+          </div>
+          <h4>cokepoppy/coke-dots</h4>
+          <p class="excerpt">自述为「openai dots clone」的小型复刻页</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">开源平替</span>
+              <span class="tag">HTML</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <div class="group-head">
+      <h3>周边小工具</h3>
+      <span class="en">Periphery</span>
+      <span class="count">× 1</span>
+    </div>
+    <div class="post-list">
+      <article>
+        <a class="post-card" href="posts/blairjordan-codachi.html">
+          <div class="meta">
+            <span class="issue">NO.032</span>
+            <span>2026-12-01</span>
+            <span class="stars">★ 223</span>
+            <span>Forks 13</span>
+          </div>
+          <h4>blairjordan/codachi</h4>
+          <p class="excerpt">VS Code / Cursor / OpenAI dots 的虚拟宠物挂件</p>
+          <div class="foot">
+            <span class="tags">
+              <span class="tag">周边</span>
+              <span class="tag">TypeScript</span>
+            </span>
+            <span class="readmore">阅读全文 →</span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mono">DOTS OBSERVATORY · EST. 2026-12-01</p>
+    <p>数据来源：GitHub 公开检索（2026-12-01 快照）；文中 stars/forks 为检索时点数值，会随时间变化。</p>
+  </footer>
+</div>
 </body>
 </html>

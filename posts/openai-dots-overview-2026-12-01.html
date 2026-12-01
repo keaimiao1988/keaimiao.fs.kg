@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI Dots 调研：Muse 三周后，OpenAI 的回答 · Dots 观测站</title>
+<meta name="description" content="OpenAI Dots 总览调研：产品身份与时间线、定价与开放节奏、安全权限模型、竞品坐标、官方开源为零的核心事实、三大类社区生态与 dots2api/dots.ai 撞名甄别。">
+<style>
+  :root {
+    --bg: #05070f; --panel: rgba(10, 16, 32, .82); --panel-solid: #0a1020;
+    --fg: #d9e6f2; --muted: #8fa6bd; --line: #1d2c47;
+    --cyan: #22d3ee; --cyan-dim: #0e7490; --magenta: #f471b5; --violet: #a855f7;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: var(--cyan-dim) var(--bg); }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -8%, rgba(34,211,238,.15), transparent 70%),
+      radial-gradient(ellipse 55% 35% at 88% 108%, rgba(244,113,182,.09), transparent 70%),
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(1px 1px at 68% 12%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 34%, rgba(165,243,252,.8), transparent 60%),
+      radial-gradient(1px 1px at 33% 8%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 47% 28%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 5% 55%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 93% 66%, rgba(255,255,255,.5), transparent 60%),
+      linear-gradient(rgba(56,130,246,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,130,246,.055) 1px, transparent 1px);
+    background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, 38px 38px, 38px 38px;
+    background-attachment: fixed;
+    color: var(--fg); margin: 0; line-height: 1.75; font-size: 16px;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+  .hero { text-align: center; padding: 64px 16px 40px; position: relative; }
+  .hero .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .34em; color: var(--cyan);
+    text-transform: uppercase; margin: 0 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8vw, 58px); line-height: 1.15; margin: 0 0 16px; color: #f4faff;
+    letter-spacing: .04em; font-weight: 800;
+    text-shadow: 0 0 14px rgba(34,211,238,.55), 0 0 46px rgba(34,211,238,.3), 2px 2px 0 rgba(244,113,182,.35);
+  }
+  .hero .tagline { font-size: 17px; color: #b9cfe2; margin: 0 auto 26px; max-width: 640px; }
+  .hero .statusbar {
+    display: inline-flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 22px;
+    background: var(--panel); box-shadow: 0 0 16px rgba(34,211,238,.12), inset 0 0 12px rgba(34,211,238,.04);
+  }
+  .statusbar .dot { color: #34d399; text-shadow: 0 0 8px rgba(52,211,153,.9); }
+  .statusbar b { color: var(--cyan); font-weight: 600; }
+  .hero .rule {
+    height: 1px; margin: 42px auto 0; max-width: 720px; border: none;
+    background: linear-gradient(90deg, transparent, var(--cyan-dim) 30%, var(--magenta) 70%, transparent);
+    box-shadow: 0 0 12px rgba(34,211,238,.4);
+  }
+  .list-head { display: flex; align-items: baseline; gap: 14px; margin: 44px 0 20px; }
+  .list-head h2 { font-size: 21px; margin: 0; color: #eaf6ff; letter-spacing: .05em; }
+  .list-head .en { font-family: var(--mono); font-size: 12px; letter-spacing: .28em; color: var(--cyan-dim); text-transform: uppercase; }
+  .group-head { display: flex; align-items: baseline; gap: 12px; margin: 38px 0 16px; }
+  .group-head h3 { font-size: 18px; margin: 0; color: #eaf6ff; letter-spacing: .04em; }
+  .group-head .en { font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em; color: var(--cyan-dim); text-transform: uppercase; }
+  .group-head .count { font-family: var(--mono); font-size: 12px; color: var(--magenta); }
+  .post-list { display: flex; flex-direction: column; gap: 16px; }
+  .post-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cyan);
+    border-radius: 8px; padding: 22px 24px 18px; position: relative;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .post-card:hover {
+    border-color: var(--cyan-dim); border-left-color: var(--magenta);
+    box-shadow: 0 0 24px rgba(34,211,238,.22), 0 0 48px rgba(244,113,182,.08);
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .post-card.overview { border-left-color: var(--magenta); background: rgba(24, 14, 36, .85); }
+  .post-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;
+  }
+  .post-card .meta .issue { color: var(--magenta); }
+  .post-card .meta .stars { color: var(--cyan); }
+  .post-card h3 { font-size: 21px; line-height: 1.4; margin: 0 0 10px; color: #f2f8ff; }
+  .post-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #f2f8ff; font-family: var(--mono); letter-spacing: -.01em; }
+  .post-card:hover h3, .post-card:hover h4 { color: #a5f3fc; }
+  .post-card .excerpt { margin: 0 0 14px; color: #b9cfe2; font-size: 15px; }
+  .post-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .05em; color: var(--cyan);
+    border: 1px solid var(--cyan-dim); border-radius: 999px; padding: 2px 11px;
+    background: rgba(34,211,238,.06);
+  }
+  .readmore { font-family: var(--mono); font-size: 13.5px; letter-spacing: .06em; color: var(--magenta); white-space: nowrap; }
+  footer {
+    margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13.5px; text-align: center;
+  }
+  footer .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; }
+  a { color: var(--cyan); }
+  /* ===== 帖子页 ===== */
+  .backlink {
+    display: inline-block; margin: 28px 0 8px; font-family: var(--mono); font-size: 13.5px;
+    letter-spacing: .06em; color: var(--cyan); text-decoration: none;
+    border: 1px solid var(--cyan-dim); border-radius: 999px; padding: 5px 16px;
+    background: rgba(34,211,238,.06); box-shadow: 0 0 12px rgba(34,211,238,.15);
+  }
+  .backlink:hover { color: #a5f3fc; box-shadow: 0 0 18px rgba(34,211,238,.35); text-decoration: none; }
+  article.post { padding-bottom: 8px; }
+  article.post .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .3em; color: var(--cyan);
+    text-transform: uppercase; margin: 18px 0 12px;
+  }
+  article.post h1 {
+    font-size: clamp(27px, 5.4vw, 38px); line-height: 1.3; margin: 0 0 12px; color: #f4faff;
+    text-shadow: 0 0 12px rgba(34,211,238,.35);
+  }
+  article.post h1.repo { font-family: var(--mono); letter-spacing: -.01em; word-break: break-all; }
+  article.post .meta { color: var(--muted); font-size: 14px; margin-bottom: 22px; font-family: var(--mono); letter-spacing: .04em; }
+  article.post h2 {
+    font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; color: #eaf6ff;
+    border-bottom: 1px solid var(--line); letter-spacing: .03em;
+  }
+  article.post p { margin: 10px 0; color: #cfdfef; }
+  article.post .lede { font-size: 17px; color: #dcebf8; }
+  article.post ul { padding-left: 22px; color: #cfdfef; }
+  article.post li { margin: 5px 0; }
+  .statbar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 20px 0 6px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px;
+    box-shadow: inset 0 0 12px rgba(34,211,238,.04);
+  }
+  .stat .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-family: var(--mono); font-size: 21px; color: var(--cyan); margin-top: 2px; text-shadow: 0 0 10px rgba(34,211,238,.35); }
+  .ghlink {
+    display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 14px; letter-spacing: .05em;
+    color: #0b1220; background: linear-gradient(90deg, var(--cyan), #67e8f9); text-decoration: none;
+    border-radius: 8px; padding: 10px 22px; font-weight: 700;
+    box-shadow: 0 0 18px rgba(34,211,238,.35);
+  }
+  .ghlink:hover { text-decoration: none; box-shadow: 0 0 26px rgba(34,211,238,.55); }
+  .warn {
+    background: rgba(66, 32, 6, .35); border: 1px solid #92600e; border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: #fde9c8;
+  }
+  .note {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: #b9cfe2;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.55; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(34,211,238,.07); color: #a5f3fc; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-family: var(--mono); }
+  td.repo { white-space: nowrap; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="backlink" href="../index.html">← 返回首页</a>
+  <article class="post">
+    <p class="kicker">Overview // 总览帖</p>
+    <h1>OpenAI Dots 调研：Muse 三周后，OpenAI 的回答</h1>
+    <p class="meta">发布于 2026-12-01 · 调研范围：GitHub 公开仓库 + 官方公告 · 入选项目 32 个（另附同名排除清单）</p>
+
+    <p class="lede">2026 年 9 月 29 日，OpenAI 在 DevDay 2026 上发布了 Dots——ChatGPT 内的常驻型（always-on）个人 AI 智能体。这一天距离 Meta 发布同类产品 Muse（2026-09-08）正好三周，媒体的标题直接写成「OpenAI launches Dots, its Muse competitor」。但两家公司的开源策略截然不同：Meta 至少为 Muse 开源了 Gadget SDK，而 OpenAI 为 Dots 开源的仓库数量是零。本文基于 2026-12-01 对 GitHub 的多关键词检索与官方公告核验，梳理 Dots 的产品身份与商业节奏，并盘点全部长在民间的社区生态：入选 32 个项目，每个项目在本站都有一篇单独的帖子。</p>
+
+    <h2>一、产品身份与时间线</h2>
+    <p>Dots 不是新模型，而是 ChatGPT 内的一个产品形态。官方原话：「Dots are remarkably capable, always-on agents built to handle everything.」每个 dot 有自己的名字与卡通形象（爱心、青蛙、戴贝雷帽的云朵等）、自己的云电脑与浏览器；你关掉聊天窗口，它仍在后台朝你设定的目标推进工作，并从你的反馈中学习偏好。</p>
+    <ul>
+      <li><strong>2026-09-29</strong>：DevDay 2026（旧金山 Fort Mason）主题演讲上由 Sam Altman 发布，官方公告《Introducing dots》同日上线，当天即开始推送。首发由 <strong>GPT-6 Astra</strong> 驱动。</li>
+      <li><strong>入口</strong>：ChatGPT（桌面端、网页端、移动端），也可在 Slack、Microsoft Teams 里对话，可语音通话；dot 必须先在桌面端创建，之后可在移动端对话。通过 OpenAI 插件生态连接 4000+ 应用。</li>
+      <li><strong>2026-11-03</strong>：官方更新，GPT-6.1 Terra 加入驱动 Dots 的模型家族——一个 dot 可按任务的不同部分调用不同模型。</li>
+      <li><strong>2026-11-19</strong>：加入 iMessage 与 RCS 支持（发布时短信功能称「即将推出」）、iOS 小组件与快捷指令集成。</li>
+      <li><strong>企业侧</strong>：另有 specialist dots（专家型 dot）——带独立身份与凭据、在组织内承担固定职责（采购、发票处理、邮件营销、客服、合同等），已开始定向试点，并与微软合作接入 Microsoft 365 的治理与安全控制。</li>
+    </ul>
+
+    <h2>二、定价与开放节奏</h2>
+    <p>Dots 的第一个 dot 包含在 ChatGPT Pro 与 Business Premium 套餐内、不额外收费，且与 dot 的对话不计入 ChatGPT 用量额度。Enterprise（含 Edu、Healthcare）为 beta、默认关闭、需管理员开启。首发 Pro 推送排除欧洲经济区、瑞士与英国。参考价位：Pro 分 $100/$200/$500 三层（$500 档为 DevDay 同期推出的新高价层，含 Ultrafast 极速档），Business Premium 为 $125/人/月（年付 $100）。</p>
+    <p>开放节奏在两个月内明显下沉：2026-11-19 起，Dots 向 $20/月的 Plus 档小范围测试开放，并向全部 Business Standard 用户开放；Plus 是否转为常驻权益，官方尚未定。后续增加更多 dot 与每月工作量，官方口径是「即将推出」。</p>
+
+    <h2>三、安全与权限模型</h2>
+    <p>闲置时，dot 只用只读工具做「主动调研」（proactive research），不会未经许可发消息或执行动作。权限模型为三层：用户声明的规则（允许 / 禁止 / 需审批）、敏感动作前的自动审查、少数关键操作的完全禁止。官方反复强调：「Dots can still make mistakes, always review consequential work.」（dot 仍会犯错，重要成果务必复核。）</p>
+    <p>一个值得单独记录的细节：dot 的云浏览器会真实访问第三方网站。安全厂商 DataDome 实测中，一个 dot 甚至走完了购买流程（打开安全登录、询问收货地址、付款前停下等批准）；但 Dots 不在 OpenAI 公开的爬虫名单里，官方未公布其 user-agent、IP 段或 robots.txt 标识——网站方难以识别一个来访的 dot。这也是后文平替项目「隐身浏览器」卖点的由来。</p>
+
+    <h2>四、竞品坐标</h2>
+    <p>Dots 出现在一个突然拥挤起来的品类里。Meta Muse 于 2026-09-08 先发，Dots 三周后跟进，xAI 的 Grok Bot、Manus 的 Cue 也在同一坐标系中。官方示例与 Muse 高度同构：在 Slack 里一提 bug 就去调查、把设计稿变成可运行应用、发现未开的发票并准备好待批准。从本站三篇调研的对照看，三家产品的形态共识已经形成——常驻、云端电脑、后台代办、敏感动作审批；差异在开放策略：Muse 开了设备 SDK，Cue 与 Dots 则都没有官方开源仓库。</p>
+
+    <h2>五、核心事实：官方开源为零</h2>
+    <p>本清单对 GitHub 官方组织 org:openai 以 dots 做定向检索，<strong>零命中</strong>。OpenAI 未开源 Dots 本体，也未发布 Dots 专用 SDK、示例或文档仓库；Dots 的官方信息只存在于 openai.com 公告、ChatGPT 帮助中心与产品内。这一节的空缺本身就是本帖的一个核心事实。</p>
+    <p>开发者与 dot 打交道的公开通道，是 ChatGPT 插件 / MCP 连接器体系。这决定了 Dots 社区生态的构成与 Muse 篇完全不同：没有「官方区」，主力是三类——把真实 dot 桥接成 API 的小工具、给 dot 用的技能 / 工作流 / 聚合列表、以及数量庞大的开源「平替」复刻。</p>
+
+    <h2>六、社区生态三大类概览</h2>
+    <p><strong>对接 / 桥接类（6 个）</strong>：Dots 没有公开 API，社区的办法是把用户自己账号里的 dot「唤醒」并转成标准接口，或给 dot 增加微信、飞书等新入口。头部项目 <a href="pluviobyte-dot2api.html">Pluviobyte/dot2api</a>（216★）走的是公开 MCP 2.0 连接器与 Events 协议，不逆向网页接口、不碰用户凭据——这与 Muse 生态里 muse2api 的逆向路线形成鲜明对照。</p>
+    <p><strong>技能 / 聚合类（8 个）</strong>：从给 agent 用的 LinkedIn 自动投递技能，到发布当天 17:16 UTC 就创建好的 awesome 列表，再到为 dot 准备的 Obsidian 第二大脑模板。这一类体量不大，但创建时间戳本身就是社区反应速度的证据。</p>
+    <p><strong>开源平替类（17 个）+ 周边（1 个）</strong>：这是 Dots 生态里数量与热度最大的一类。发布当天数小时内，Hacker News 上就出现了开源复刻；此后两个月，大量既有个人智能体项目把「OpenAI Dots」加入自我定位。<a href="anil-matcha-suparagent.html">suparagent</a>（7233★）、<a href="modelflare-ai-anymodelbot.html">AnyModelBot</a>（5318★）领跑，但要注意：它们的高星主要来自自身先发积累，并非 Dots 带来的热度。周边类的 <a href="blairjordan-codachi.html">codachi</a>（223★）创建于 2022 年，与 Dots 关系较弱，单独标注。</p>
+
+    <h2>七、撞名甄别：dots2api 与 dots.ai</h2>
+    <p class="warn">最容易误入的一个：<strong>Wing900/dots2api</strong>（23★）。名字与对接 OpenAI Dot 的 dot2api / dots2api 撞车，但经 README 核验，它封装的是 <strong>dots.ai</strong>——另一家与 OpenAI 无关的 AI 服务（扫码 / 手机号登录、中文社区），创建于 2026-04-28，早于 OpenAI Dots 发布。它<strong>不算入选项目</strong>。务必区分三者：Pluviobyte/dot2api（对接 OpenAI Dot，入选 NO.001）、yelixir-dev/dots2api（对接 OpenAI Dot，入选 NO.005）、Wing900/dots2api（封装 dots.ai，排除）。</p>
+    <p>其余排除项包括：把「connect the dots」当习语用的生活 OS、命中 Vim dot-repeat 的 Neovim 插件、2018 年 OpenAI Gym 的移动小圆点环境、C# 的 .NET SDK（「Dot」指 .NET）、Amazon Echo Dot 硬件改造，以及大量仅在描述里顺带提及 Dots 的长尾仓库。还要提醒读者：单独搜「dots」几乎全是 dotfiles 与圆点游戏，必须带 OpenAI 限定词检索。</p>
+
+    <h2>八、结论与观察</h2>
+    <p><strong>第一，官方不开源，生态反而更「正」。</strong>因为没有逆向接口的必要——OpenAI 留下的公开通道是插件与 MCP 连接器，对接类头部项目明确以「不逆向、不碰凭据」为卖点。这与 Muse 生态里逆向封装领跑的格局恰成对照：生态的合规程度，由官方留的口子决定。</p>
+    <p><strong>第二，平替的声量就是品类的共识。</strong>17 个明示对标的开源替代、发布数小时内出现的复刻与 awesome 列表，说明「常驻个人智能体」已从一个产品功能变成一个被公认的品类定义。suparagent 们对标名单里同时写着 Muse、Grok Bot、Cue 与 Dots——坐标系是共享的。</p>
+    <p><strong>第三，对接类虽小，却最有实用价值。</strong>6 个桥接项目星数都不高，但它们解决的是真实缺口：没有公开 API、没有微信与飞书入口。它们的共同前提是「用户自己的 dot」，这决定了这类工具的上限是个人自动化，而非平台级服务。</p>
+    <p><strong>第四，时间戳说明一切。</strong>mergisi/awesome-dots 创建于发布当天 17:16 UTC，diggerhq/opendots 创建于当天 17:35 UTC——社区的反应以小时计。对观察者来说，这类时间戳比星数更能说明一个新品类的热度。</p>
+    <p><strong>最后，一个总体判断：</strong>Dots 的故事短期内不会在官方仓库里展开，而在两个地方：一是 Plus 档测试会不会转正、二是 MCP 连接器这条公开通道会被社区用到什么程度。本站将每日更新，持续跟踪入选项目的星数变化与新项目入选。</p>
+
+    <p class="note">数据来源与方法：GitHub 官方 MCP 连接器多关键词检索（「openai dots」「dots openai」「openai-dots」等，每组取前 30 条；「openai dots」组总命中 161 条，长尾未逐一穷尽）+ org:openai 定向检索（零命中）+ 重点仓库 README 原文核验 + OpenAI 官方公告与公开报道。文中 stars/forks 为 2026-12-01 检索时点数值。个别二手复盘把 DevDay 写成 11 月 24 日，与官方及多家发布日报道不符，本站以 2026-09-29 为准。</p>
+  </article>
+
+  <footer>
+    <p class="mono">DOTS OBSERVATORY · EST. 2026-12-01</p>
+    <p>数据来源：GitHub 公开检索（2026-12-01 快照）；文中 stars/forks 为检索时点数值，会随时间变化。</p>
+  </footer>
+</div>
+</body>
+</html>
