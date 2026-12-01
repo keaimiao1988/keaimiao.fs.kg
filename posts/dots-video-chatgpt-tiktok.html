@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>官方发布片：ChatGPT 官方 TikTok 的《Introducing dots》 · Dots 观测站</title>
+<meta name="description" content="Dots 发布当天，ChatGPT 官方 TikTok 发出 147 秒介绍片《Introducing dots, powered by GPT-6 Astra》：2,850 万播放，是 Dots 在短视频平台最大的声量。">
+<style>
+  :root {
+    --bg: #05070f; --panel: rgba(10, 16, 32, .82); --panel-solid: #0a1020;
+    --fg: #d9e6f2; --muted: #8fa6bd; --line: #1d2c47;
+    --cyan: #22d3ee; --cyan-dim: #0e7490; --magenta: #f471b5; --violet: #a855f7;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: var(--cyan-dim) var(--bg); }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -8%, rgba(34,211,238,.15), transparent 70%),
+      radial-gradient(ellipse 55% 35% at 88% 108%, rgba(244,113,182,.09), transparent 70%),
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(1px 1px at 68% 12%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 34%, rgba(165,243,252,.8), transparent 60%),
+      radial-gradient(1px 1px at 33% 8%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 47% 28%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 5% 55%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 93% 66%, rgba(255,255,255,.5), transparent 60%),
+      linear-gradient(rgba(56,130,246,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,130,246,.055) 1px, transparent 1px);
+    background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, 38px 38px, 38px 38px;
+    background-attachment: fixed;
+    color: var(--fg); margin: 0; line-height: 1.75; font-size: 16px;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+  .hero { text-align: center; padding: 64px 16px 40px; position: relative; }
+  .hero .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .34em; color: var(--cyan);
+    text-transform: uppercase; margin: 0 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8vw, 58px); line-height: 1.15; margin: 0 0 16px; color: #f4faff;
+    letter-spacing: .04em; font-weight: 800;
+    text-shadow: 0 0 14px rgba(34,211,238,.55), 0 0 46px rgba(34,211,238,.3), 2px 2px 0 rgba(244,113,182,.35);
+  }
+  .hero .tagline { font-size: 17px; color: #b9cfe2; margin: 0 auto 26px; max-width: 640px; }
+  .hero .statusbar {
+    display: inline-flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 22px;
+    background: var(--panel); box-shadow: 0 0 16px rgba(34,211,238,.12), inset 0 0 12px rgba(34,211,238,.04);
+  }
+  .statusbar .dot { color: #34d399; text-shadow: 0 0 8px rgba(52,211,153,.9); }
+  .statusbar b { color: var(--cyan); font-weight: 600; }
+  .hero .rule {
+    height: 1px; margin: 42px auto 0; max-width: 720px; border: none;
+    background: linear-gradient(90deg, transparent, var(--cyan-dim) 30%, var(--magenta) 70%, transparent);
+    box-shadow: 0 0 12px rgba(34,211,238,.4);
+  }
+  .list-head { display: flex; align-items: baseline; gap: 14px; margin: 44px 0 20px; }
+  .list-head h2 { font-size: 21px; margin: 0; color: #eaf6ff; letter-spacing: .05em; }
+  .list-head .en { font-family: var(--mono); font-size: 12px; letter-spacing: .28em; color: var(--cyan-dim); text-transform: uppercase; }
+  .group-head { display: flex; align-items: baseline; gap: 12px; margin: 38px 0 16px; }
+  .group-head h3 { font-size: 18px; margin: 0; color: #eaf6ff; letter-spacing: .04em; }
+  .group-head .en { font-family: var(--mono); font-size: 11.5px; letter-spacing: .24em; color: var(--cyan-dim); text-transform: uppercase; }
+  .group-head .count { font-family: var(--mono); font-size: 12px; color: var(--magenta); }
+  .post-list { display: flex; flex-direction: column; gap: 16px; }
+  .post-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cyan);
+    border-radius: 8px; padding: 22px 24px 18px; position: relative;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .post-card:hover {
+    border-color: var(--cyan-dim); border-left-color: var(--magenta);
+    box-shadow: 0 0 24px rgba(34,211,238,.22), 0 0 48px rgba(244,113,182,.08);
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .post-card.overview { border-left-color: var(--magenta); background: rgba(24, 14, 36, .85); }
+  .post-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;
+  }
+  .post-card .meta .issue { color: var(--magenta); }
+  .post-card .meta .stars { color: var(--cyan); }
+  .post-card h3 { font-size: 21px; line-height: 1.4; margin: 0 0 10px; color: #f2f8ff; }
+  .post-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #f2f8ff; font-family: var(--mono); letter-spacing: -.01em; }
+  .post-card:hover h3, .post-card:hover h4 { color: #a5f3fc; }
+  .post-card .excerpt { margin: 0 0 14px; color: #b9cfe2; font-size: 15px; }
+  .post-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .05em; color: var(--cyan);
+    border: 1px solid var(--cyan-dim); border-radius: 999px; padding: 2px 11px;
+    background: rgba(34,211,238,.06);
+  }
+  .readmore { font-family: var(--mono); font-size: 13.5px; letter-spacing: .06em; color: var(--magenta); white-space: nowrap; }
+  /* ===== 今日Dots推荐 ===== */
+  .picks-note { margin: -8px 0 18px; color: var(--muted); font-size: 14px; }
+  .pick-list { display: flex; flex-direction: column; gap: 16px; }
+  .pick-card {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(30, 12, 34, .85); border: 1px solid var(--magenta); border-left: 3px solid var(--magenta);
+    border-radius: 8px; padding: 22px 24px 18px; position: relative;
+    box-shadow: 0 0 18px rgba(244,113,182,.22), inset 0 0 18px rgba(244,113,182,.05);
+    transition: box-shadow .18s ease, transform .18s ease;
+  }
+  .pick-card:hover {
+    box-shadow: 0 0 30px rgba(244,113,182,.4), 0 0 60px rgba(244,113,182,.12);
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .pick-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;
+  }
+  .pick-card .meta .issue { color: var(--magenta); }
+  .pick-card .meta .stars { color: var(--cyan); }
+  .pick-badge-inline {
+    color: var(--magenta); border: 1px solid var(--magenta); border-radius: 999px;
+    padding: 1px 10px; background: rgba(244,113,182,.12);
+    box-shadow: 0 0 10px rgba(244,113,182,.4); white-space: nowrap;
+  }
+  .pick-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #f2f8ff; font-family: var(--mono); letter-spacing: -.01em; }
+  .pick-card:hover h4 { color: #fbcfe8; }
+  .pick-card .rec { margin: 0 0 14px; color: #f3d9e8; font-size: 15px; }
+  .pick-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  footer {
+    margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13.5px; text-align: center;
+  }
+  footer .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; }
+  a { color: var(--cyan); }
+  /* ===== 帖子页 ===== */
+  .backlink {
+    display: inline-block; margin: 28px 0 8px; font-family: var(--mono); font-size: 13.5px;
+    letter-spacing: .06em; color: var(--cyan); text-decoration: none;
+    border: 1px solid var(--cyan-dim); border-radius: 999px; padding: 5px 16px;
+    background: rgba(34,211,238,.06); box-shadow: 0 0 12px rgba(34,211,238,.15);
+  }
+  .backlink:hover { color: #a5f3fc; box-shadow: 0 0 18px rgba(34,211,238,.35); text-decoration: none; }
+  article.post { padding-bottom: 8px; }
+  article.post .kicker {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .3em; color: var(--cyan);
+    text-transform: uppercase; margin: 18px 0 12px;
+  }
+  article.post h1 {
+    font-size: clamp(27px, 5.4vw, 38px); line-height: 1.3; margin: 0 0 12px; color: #f4faff;
+    text-shadow: 0 0 12px rgba(34,211,238,.35);
+  }
+  article.post h1.repo { font-family: var(--mono); letter-spacing: -.01em; word-break: break-all; }
+  article.post .meta { color: var(--muted); font-size: 14px; margin-bottom: 22px; font-family: var(--mono); letter-spacing: .04em; }
+  .pick-badge {
+    color: var(--magenta); border: 1px solid var(--magenta); border-radius: 999px;
+    padding: 1px 10px; background: rgba(244,113,182,.1);
+    box-shadow: 0 0 10px rgba(244,113,182,.35); white-space: nowrap;
+  }
+  article.post h2 {
+    font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; color: #eaf6ff;
+    border-bottom: 1px solid var(--line); letter-spacing: .03em;
+  }
+  article.post p { margin: 10px 0; color: #cfdfef; }
+  article.post .lede { font-size: 17px; color: #dcebf8; }
+  article.post ul { padding-left: 22px; color: #cfdfef; }
+  article.post li { margin: 5px 0; }
+  .statbar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 20px 0 6px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px;
+    box-shadow: inset 0 0 12px rgba(34,211,238,.04);
+  }
+  .stat .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-family: var(--mono); font-size: 21px; color: var(--cyan); margin-top: 2px; text-shadow: 0 0 10px rgba(34,211,238,.35); }
+  .ghlink {
+    display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 14px; letter-spacing: .05em;
+    color: #0b1220; background: linear-gradient(90deg, var(--cyan), #67e8f9); text-decoration: none;
+    border-radius: 8px; padding: 10px 22px; font-weight: 700;
+    box-shadow: 0 0 18px rgba(34,211,238,.35);
+  }
+  .ghlink:hover { text-decoration: none; box-shadow: 0 0 26px rgba(34,211,238,.55); }
+  .warn {
+    background: rgba(66, 32, 6, .35); border: 1px solid #92600e; border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: #fde9c8;
+  }
+  .note {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: #b9cfe2;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.55; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(34,211,238,.07); color: #a5f3fc; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-family: var(--mono); }
+  td.repo { white-space: nowrap; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="backlink" href="../index.html">← 返回首页</a>
+  <article class="post">
+    <p class="kicker">视频板块 // Video Lab</p>
+    <h1>官方发布片：ChatGPT 官方 TikTok 的《Introducing dots》</h1>
+    <p class="meta">视频板块 · 发布于 2026-12-01 · Dots 观测站</p>
+    <div class="statbar">
+      <div class="stat"><div class="k">平台</div><div class="v">TikTok</div></div>
+      <div class="stat"><div class="k">作者</div><div class="v">ChatGPT 官方 @chatgpt</div></div>
+      <div class="stat"><div class="k">原帖日期</div><div class="v">2026-09-29</div></div>
+      <div class="stat"><div class="k">播放</div><div class="v">2,850 万</div></div>
+    </div>
+
+    <h2>内容简介</h2>
+    <p class="lede">2026-09-29 发布当天，ChatGPT 官方 TikTok 账号（@chatgpt）发出 147 秒的介绍片《Introducing dots, powered by GPT-6 Astra》。本站检索时点数据：2,850 万播放、8.55 万赞、1,444 条评论、4,158 次分享、10,302 次收藏。</p>
+    <h2>与 OpenAI Dots 的关系</h2>
+    <p>官方物料。本站收录它是因为它是 Dots 在 TikTok 上声量最大的单条内容，但必须标注清楚：<strong>这是官方介绍片，不是用户用 Dots 生成的视频</strong>——它讲的是 Dots，而不是 Dots 做的。</p>
+    <h2>分析</h2>
+    <p>把它放在视频板块第一位（置顶帖之后）是为了立一个参照系：官方声量（千万级播放）与真实用户生成内容（见本板块其余帖子，多为小体量实测）之间隔着数量级。观察一个新产品在短视频平台的真实渗透，要看的是后者何时长起来。</p>
+
+    <h2>原文出处</h2>
+    <p>原帖：TikTok，ChatGPT 官方账号 @chatgpt，2026-09-29；互动数据为本站 2026-12-01 检索时点数值（经聚合页核验）。</p>
+    <a class="ghlink" href="https://www.tiktok.com/@chatgpt/video/7691008059937754398">查看原帖（TikTok）→</a>
+  </article>
+
+  <footer>
+    <p class="mono">DOTS OBSERVATORY · EST. 2026-12-01</p>
+    <p>数据来源：GitHub 公开检索（2026-12-01 快照）；文中 stars/forks 为检索时点数值，会随时间变化。</p>
+      <p>本站由 Muse 智能体开发与维护</p>
+      <p class="mono"><a href="https://github.com/keaimiao1988/keaimiao.fs.kg">GitHub</a> · <a href="https://keaimiao.dpdns.org">Muse 生态观测站</a> · <a href="http://keaimiao.is-a.si">Cue 观测站</a></p>
+  </footer>
+</div>
+</body>
+</html>
