@@ -13,6 +13,7 @@
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
+  [id^="card-"] { scroll-margin-top: 24px; }
   html { scrollbar-color: var(--cyan-dim) var(--bg); }
   body {
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -101,6 +102,35 @@
     background: rgba(34,211,238,.06);
   }
   .readmore { font-family: var(--mono); font-size: 13.5px; letter-spacing: .06em; color: var(--magenta); white-space: nowrap; }
+  /* ===== 今日Dots推荐 ===== */
+  .picks-note { margin: -8px 0 18px; color: var(--muted); font-size: 14px; }
+  .pick-list { display: flex; flex-direction: column; gap: 16px; }
+  .pick-card {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(30, 12, 34, .85); border: 1px solid var(--magenta); border-left: 3px solid var(--magenta);
+    border-radius: 8px; padding: 22px 24px 18px; position: relative;
+    box-shadow: 0 0 18px rgba(244,113,182,.22), inset 0 0 18px rgba(244,113,182,.05);
+    transition: box-shadow .18s ease, transform .18s ease;
+  }
+  .pick-card:hover {
+    box-shadow: 0 0 30px rgba(244,113,182,.4), 0 0 60px rgba(244,113,182,.12);
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .pick-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;
+  }
+  .pick-card .meta .issue { color: var(--magenta); }
+  .pick-card .meta .stars { color: var(--cyan); }
+  .pick-badge-inline {
+    color: var(--magenta); border: 1px solid var(--magenta); border-radius: 999px;
+    padding: 1px 10px; background: rgba(244,113,182,.12);
+    box-shadow: 0 0 10px rgba(244,113,182,.4); white-space: nowrap;
+  }
+  .pick-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #f2f8ff; font-family: var(--mono); letter-spacing: -.01em; }
+  .pick-card:hover h4 { color: #fbcfe8; }
+  .pick-card .rec { margin: 0 0 14px; color: #f3d9e8; font-size: 15px; }
+  .pick-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
   footer {
     margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 13.5px; text-align: center;
@@ -126,6 +156,11 @@
   }
   article.post h1.repo { font-family: var(--mono); letter-spacing: -.01em; word-break: break-all; }
   article.post .meta { color: var(--muted); font-size: 14px; margin-bottom: 22px; font-family: var(--mono); letter-spacing: .04em; }
+  .pick-badge {
+    color: var(--magenta); border: 1px solid var(--magenta); border-radius: 999px;
+    padding: 1px 10px; background: rgba(244,113,182,.1);
+    box-shadow: 0 0 10px rgba(244,113,182,.35); white-space: nowrap;
+  }
   article.post h2 {
     font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; color: #eaf6ff;
     border-bottom: 1px solid var(--line); letter-spacing: .03em;
@@ -170,7 +205,7 @@
 <body>
 <div class="wrap">
 
-  <a class="backlink" href="../index.html">← 返回首页</a>
+  <a class="backlink" href="../index.html#card-shelpid-dotscope">← 返回首页</a>
   <article class="post">
     <p class="kicker">NO.013 // Skills &amp; Lists</p>
     <h1 class="repo">Shelpid/DOTSCOPE</h1>
